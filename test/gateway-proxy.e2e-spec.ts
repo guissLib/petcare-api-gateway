@@ -111,6 +111,21 @@ describe('Gateway proxy (e2e)', () => {
     });
   });
 
+  it('routes the resilient booking context catalog to Booking', async () => {
+    const response = await request(httpApp(gateway))
+      .get('/api/booking-context/providers')
+      .set('Authorization', `Bearer ${token(jwtSecret)}`)
+      .expect(200);
+
+    expect(response.body).toEqual({
+      service: 'booking',
+      path: '/api/booking-context/providers',
+      gatewaySecret,
+      userId: 'user-1',
+      authorization: null,
+    });
+  });
+
   it('rejects protected requests before contacting an upstream', async () => {
     const callsBefore = backendCalls.length;
 

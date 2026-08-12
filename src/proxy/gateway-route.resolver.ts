@@ -50,6 +50,7 @@ export function pathname(request: Request) {
 
 function isBookingRoute(path: string) {
   return (
+    /^\/api\/booking-context(?:\/.*)?$/.test(path) ||
     /^\/api\/users\/[^/]+\/bookings(?:\/quote)?$/.test(path) ||
     /^\/api\/bookings(?:\/.*)?$/.test(path)
   );
